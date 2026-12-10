@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411"><meta name="description" content="Chess Arena — шахматы в Telegram.">
+  <title>Chess Arena — шахматы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#play"><span class="brand-mark">♞</span><span>CHESS<span class="brand-accent">ARENA</span></span></a>
+    <div class="side-label">ИГРА</div><nav class="nav">
+      <button class="nav-item active" data-page="play"><span>♟</span> Играть</button>
+      <button class="nav-item" data-page="puzzles"><span>◇</span> Задачи</button>
+      <button class="nav-item" data-page="learn"><span>⌁</span> Обучение</button>
+      <button class="nav-item" data-page="analysis"><span>⌕</span> Анализ</button>
+      <button class="nav-item" data-page="profile"><span>◎</span> Профиль</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="online-dot"></div><span>ARENA ONLINE</span><div class="version">V1.0</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand"><span class="brand-mark">♞</span> CHESS<span class="brand-accent">ARENA</span></div><div class="top-tag"><span class="pulse"></span> ТВОЯ АРЕНА. ТВОИ ПРАВИЛА.</div><button class="avatar" id="profileAvatar">U</button></header>
+    <section class="page-heading"><div><div class="eyebrow" id="headingEyebrow">ГОТОВ К ПАРТИИ?</div><h1 id="headingTitle">Выходи на <span>арену.</span></h1><p id="headingText">Каждая партия — новый шанс стать сильнее.</p></div><div class="rank-chip"><span class="rank-icon">✦</span><div><small>ТВОЙ РЕЙТИНГ</small><strong id="ratingValue">1200 <i>R</i></strong></div></div></section>
+
+    <section class="game-layout" id="gamePage">
+      <div class="board-column">
+        <div class="opponent-bar player-bar"><div class="player-left"><div class="player-avatar bot" id="opponentAvatar">AI</div><div><strong id="opponentName">Арена-бот</strong><small id="opponentLevel">Новичок · уровень 1</small></div></div><div class="clock" id="blackClock">10:00</div></div>
+        <div class="board-frame"><div class="board-coords files top-files"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div><div class="board-coords ranks left-ranks"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div id="board" class="board" role="grid" aria-label="Шахматная доска"></div><div class="board-coords files bottom-files"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div><div class="board-coords ranks right-ranks"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div></div>
+        <div class="player-bar you-bar"><div class="player-left"><div class="player-avatar you" id="youAvatar">U</div><div><strong id="youName">Ты</strong><small id="youColorLabel">Белые · 1200 R</small></div></div><div class="clock active-clock" id="whiteClock">10:00</div></div>
+      </div>
+      <aside class="game-panel">
+        <div class="panel-tabs"><button class="tab active" data-tab="game">ПАРТИЯ</button><button class="tab" data-tab="analysis">АНАЛИЗ</button></div>
+        <div id="gameControls">
+          <div class="mode-title"><span class="mode-symbol">◈</span><div><strong>Игра против компьютера</strong><small id="modeSubtitle">Тренировочная арена</small></div></div>
+          <label class="field-label" for="gameMode">РЕЖИМ</label><select id="gameMode" class="select"><option value="bot">Против компьютера</option><option value="local">За двоих на одном устройстве</option></select>
+          <label class="field-label spaced" for="difficulty">СЛОЖНОСТЬ БОТА</label><select id="difficulty" class="select"><option value="1">01 · Новичок</option><option value="2">05 · Любитель</option><option value="3">12 · Продвинутый</option><option value="4">20 · Мастер</option></select>
+          <label class="field-label spaced" for="timeControl">КОНТРОЛЬ ВРЕМЕНИ</label><select id="timeControl" class="select"><option value="180">3 + 0 · Блиц</option><option value="300">5 + 0 · Блиц</option><option value="600" selected>10 + 0 · Рапид</option><option value="900">15 + 10 · Рапид</option><option value="0">Без времени</option></select>
+          <div class="difficulty-note" id="difficultyNote">Играет проще и иногда выбирает неидеальные ходы.</div>
+          <div class="panel-divider"></div><div class="moves-head"><strong>ХОДЫ</strong><span id="moveCount">0 ходов</span></div><div class="move-list" id="moveList"><div class="empty-moves">Твои ходы появятся здесь</div></div>
+          <div class="game-status" id="status">Твой ход · Белые</div>
+          <div class="action-grid"><button class="action-btn" id="undoBtn">↶ Отменить</button><button class="action-btn" id="flipBtn">⇅ Перевернуть</button><button class="action-btn" id="hintBtn">✦ Подсказка</button><button class="action-btn" id="resignBtn">⚑ Сдаться</button><button class="action-btn primary-action" id="newGameBtn">＋ Новая партия</button></div>
+        </div>
+        <div id="analysisControls" class="hidden"><div class="mode-title"><span class="mode-symbol">⌕</span><div><strong>Разбор партии</strong><small>Позиция и материал на доске</small></div></div><div class="eval-wrap"><div class="eval-track"><div id="evalFill"></div></div><div><strong id="evalScore">0.0</strong><small>Материальная оценка</small></div></div><div id="analysisText" class="analysis-text">Сделай несколько ходов, чтобы увидеть оценку позиции.</div><button class="action-btn primary-action full" id="exportPgnBtn">Экспортировать PGN</button><label class="action-btn full import-label" for="pgnInput">Импортировать PGN</label><input id="pgnInput" type="file" accept=".pgn,.txt"></div>
+        <div class="panel-foot">♞ <span>CHESS ARENA</span><small>Твой следующий ход</small></div>
+      </aside>
+    </section>
+
+    <section id="puzzlesPage" class="content-page hidden"><div class="section-card"><div class="eyebrow">ТРЕНИРУЙ ТАКТИКУ</div><h2>Шахматные задачи</h2><p>Найди лучший ход в позиции. Решай задачу и проверяй ответ.</p><div class="puzzle-head"><span id="puzzleNumber">ЗАДАЧА 1 / 3</span><span id="puzzleProgress">Решено: 0</span></div><div class="puzzle-actions"><button class="primary-button" id="checkPuzzleBtn">Проверить ход</button><button class="secondary-button" id="nextPuzzleBtn">Следующая задача</button></div><p id="puzzleFeedback" class="feedback">Выбери фигуру и сделай ход на доске.</p></div></section>
+    <section id="learnPage" class="content-page hidden"><div class="section-card"><div class="eyebrow">ОСНОВЫ ШАХМАТ</div><h2>Мини-академия</h2><div class="lesson-grid"><article><b>♟ Цель игры</b><p>Поставить мат королю соперника: король под шахом и не имеет ни одного легального способа спастись.</p></article><article><b>♜ Рокировка</b><p>Особый ход короля и ладьи. Между ними не должно быть фигур, король не должен проходить через шах.</p></article><article><b>♙ Взятие на проходе</b><p>Пешка может взять пешку соперника на проходе сразу после её продвижения на две клетки.</p></article><article><b>♕ Превращение пешки</b><p>Достигнув последней горизонтали, пешка превращается в ферзя, ладью, слона или коня.</p></article></div></div></section>
+    <section id="profilePage" class="content-page hidden"><div class="section-card"><div class="eyebrow">ТВОЯ СТАТИСТИКА</div><h2 id="profileName">Игрок</h2><div class="stats-grid"><div><small>РЕЙТИНГ</small><strong id="profileRating">1200</strong></div><div><small>СЫГРАНО</small><strong id="gamesPlayed">0</strong></div><div><small>ПОБЕДЫ</small><strong id="gamesWon">0</strong></div><div><small>ПОРАЖЕНИЯ</small><strong id="gamesLost">0</strong></div></div><h3>Последние партии</h3><div id="savedGames" class="saved-games">Здесь появится история твоих партий.</div><button class="secondary-button" id="clearStatsBtn">Сбросить локальную статистику</button></div></section>
+    <section id="analysisPage" class="content-page hidden"><div class="section-card"><div class="eyebrow">РАЗБОР ИГРЫ</div><h2>Анализ позиции</h2><p>Во время партии открой вкладку «Анализ» справа. Здесь можно посмотреть материальный баланс и выгрузить PGN.</p><button class="primary-button" id="openGameAnalysis">Открыть анализ текущей партии</button></div></section>
+    <footer>CHESS ARENA <span>·</span> BUILT FOR THE NEXT MOVE</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop hidden" id="promotionModal"><div class="modal"><h3>Превращение пешки</h3><p>Выбери фигуру</p><div class="promotion-options"><button data-piece="q">♕</button><button data-piece="r">♖</button><button data-piece="b">♗</button><button data-piece="n">♘</button></div></div></div>
+<script src="app.js"></script>
+</body></html>
